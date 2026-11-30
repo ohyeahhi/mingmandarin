@@ -135,7 +135,7 @@
     let res;
     try {
       res = await fetch(`${C.SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/rpc/${fn}`, { method: 'POST', headers, body: JSON.stringify(args) });
-    } catch (e) { throw new Error('인터넷 연결을 확인해주세요.'); }
+    } catch (e) { throw new Error(navigator.onLine === false ? '인터넷 연결을 확인해주세요.' : `주문 서버에 연결하지 못했어요. 잠시 후 다시 시도해주세요. (문의 ${C.CONTACT_PHONE})`); }
     const data = await res.json().catch(() => null);
     if (!res.ok) throw new Error((data && data.message) || '요청에 실패했어요. 잠시 후 다시 시도해주세요.');
     return data;
