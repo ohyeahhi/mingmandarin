@@ -100,8 +100,10 @@
   updateCart();
 
   MM.call('stats').then((s) => {
-    (s.soldOut || []).forEach((id) => soldOut.add(id));
-    if (s.soldOut && s.soldOut.length) { renderProducts(); MM.PRODUCTS.forEach((p) => setQty(p.id, cart[p.id])); }
+    if (!Array.isArray(s.soldOut)) return;
+    // 서버(관리자 페이지에서 바꾼 값)가 기준이에요
+    soldOut.clear(); s.soldOut.forEach((id) => soldOut.add(id));
+    renderProducts(); MM.PRODUCTS.forEach((p) => setQty(p.id, cart[p.id]));
   }).catch(() => {});
 
   /* ---------- 휴대폰 자동 하이픈 ---------- */

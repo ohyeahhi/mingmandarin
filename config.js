@@ -23,10 +23,10 @@ window.MM_CONFIG = {
   // 3) 상품 (icon: "gyul" 귤 / "small" 꼬마 / "home" 가정용 / "gift" 선물용)
   PRODUCTS: [
     { id: "noji10",   name: "노지감귤",     weight: "10kg", price: 35000, desc: "새콤달콤 제주 노지감귤",          icon: "gyul",  badge: "BEST" },
-    { id: "small5",   name: "꼬마 황금향",  weight: "5kg",  price: 25000, desc: "크기가 작은 사이즈 · 45과 내외",   icon: "small" },
-    { id: "home5",    name: "가정용 황금향", weight: "5kg",  price: 35000, desc: "집에서 넉넉하게 즐기는 황금향",    icon: "home" },
-    { id: "gift5",    name: "선물용 황금향", weight: "5kg",  price: 40000, desc: "고르고 고른 선물용 황금향",        icon: "gift",  badge: "선물" }
-    // 품절되면 soldOut: true 를 추가하세요. 예) { id: "gift5", ..., soldOut: true }
+    { id: "small5",   name: "꼬마 황금향",  weight: "5kg",  price: 25000, desc: "크기가 작은 사이즈 · 45과 내외",   icon: "small", soldOut: true },
+    { id: "home5",    name: "가정용 황금향", weight: "5kg",  price: 35000, desc: "집에서 넉넉하게 즐기는 황금향",    icon: "home", soldOut: true },
+    { id: "gift5",    name: "선물용 황금향", weight: "5kg",  price: 40000, desc: "고르고 고른 선물용 황금향",        icon: "gift",  badge: "선물", soldOut: true }
+    // 품절은 관리자 페이지 > 상품별 주문 에서 켜고 꺼요. (여기 soldOut 은 서버 응답 전 잠깐 쓰는 기본값)
   ],
   MAX_QTY_PER_ITEM: 20,
 

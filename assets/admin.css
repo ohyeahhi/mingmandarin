@@ -176,3 +176,13 @@ table.orders { width: 100%; border-collapse: collapse; font-size: 14px; min-widt
 .modal-actions .btn { height: 52px; font-size: 16px; }
 .btn.danger { background: var(--red); box-shadow: none; }
 .btn.danger:active { background: #D93644; }
+
+/* 판매중 / 품절 토글 */
+.prod-top { gap: 8px; }
+.prod-top .prod-nm { margin-right: auto; }
+.sale-tg { border: 0; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .15s; }
+.sale-tg.on { background: var(--green-50); color: var(--green); }
+.sale-tg.on::before { content: '● '; }
+.sale-tg.off { background: var(--bg); color: var(--ink-3); }
+.sale-tg.off::before { content: '○ '; }
+.sale-tg:disabled { opacity: .5; cursor: default; }

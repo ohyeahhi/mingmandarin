@@ -78,7 +78,8 @@
     const rows = load();
     if (action === 'stats') {
       const sold = rows.filter((r) => r['상태'] !== '취소').reduce((s, r) => s + r['총수량(박스)'], 0);
-      return { ok: true, soldBoxes: sold, soldOut: [] };
+      let so = []; try { so = JSON.parse(localStorage.getItem(KEY + '_soldout')) || []; } catch (e) {}
+      return { ok: true, soldBoxes: sold, soldOut: so };
     }
     if (action === 'createOrder') {
       const o = p.order;
@@ -110,6 +111,12 @@
       if (p.password !== C.DEMO_ADMIN_PASSWORD) throw new Error('비밀번호가 맞지 않아요. (데모: ' + C.DEMO_ADMIN_PASSWORD + ')');
       if (action === 'adminLogin') return { ok: true };
       if (action === 'adminList') return { ok: true, orders: rows };
+      if (action === 'adminSetSoldOut') {
+        let so = []; try { so = JSON.parse(localStorage.getItem(KEY + '_soldout')) || []; } catch (e) {}
+        so = so.filter((x) => x !== p.id); if (p.soldOut) so.push(p.id);
+        try { localStorage.setItem(KEY + '_soldout', JSON.stringify(so)); } catch (e) {}
+        return { ok: true, soldOut: so };
+      }
       if (action === 'adminUpdate') {
         let updated = 0; const missing = [];
         p.updates.forEach((u) => {
@@ -159,6 +166,7 @@
       case 'adminLogin':
       case 'adminList': return { ok: true, orders: (await rpc('admin_list', { p_password: p.password })).map(rowToKo) };
       case 'adminUpdate': return rpc('admin_update', { p_password: p.password, p_updates: p.updates });
+      case 'adminSetSoldOut': return rpc('admin_set_sold_out', { p_password: p.password, p_id: p.id, p_sold_out: !!p.soldOut });
     }
     throw new Error('알 수 없는 요청');
   }

@@ -13,6 +13,7 @@
   };
 
   let pw = null;
+  let soldOut = new Set(MM.PRODUCTS.filter((p) => p.soldOut).map((p) => p.id));
   let orders = [];
   let filter = '전체';
   let query = '';
@@ -42,6 +43,7 @@
       $('#dash-view').classList.remove('hidden');
       $('#top-actions').classList.remove('hidden');
       if (!$('#dash-farm').dataset.on) { $('#dash-farm').dataset.on = 1; Pixel.farm($('#dash-farm')); }
+      loadSoldOut();
       render();
     } catch (err) {
       if (!silent) toast(err.message);
@@ -154,10 +156,31 @@
     });
     const max = Math.max(1, ...stats.map((x) => x.qty));
     $('#product-board').innerHTML = stats.map((x) => `<div class="prod-row">
-        <div class="prod-top"><span class="prod-nm">${esc(x.p.name)} <small>${esc(x.p.weight)}</small></span><span class="prod-ct">${x.qty}<small>박스</small></span></div>
+        <div class="prod-top"><span class="prod-nm">${esc(x.p.name)} <small>${esc(x.p.weight)}</small></span>
+          <button class="sale-tg ${soldOut.has(x.p.id) ? 'off' : 'on'}" data-pid="${x.p.id}" aria-pressed="${!soldOut.has(x.p.id)}" title="눌러서 판매중/품절 바꾸기">${soldOut.has(x.p.id) ? '품절' : '판매중'}</button>
+          <span class="prod-ct">${x.qty}<small>박스</small></span></div>
         <div class="prod-bar"><span style="width:${(x.qty / max) * 100}%"></span></div>
         <div class="prod-sub"><span>${MM.won(x.amount)}</span><span>${x.waiting ? `미발송 ${x.waiting}박스` : '모두 발송'}</span></div>
       </div>`).join('');
+    $('#product-board').querySelectorAll('.sale-tg').forEach((b) => b.onclick = () => toggleSoldOut(b.dataset.pid, b));
+  }
+
+  async function loadSoldOut() {
+    try { const s = await MM.call('stats'); if (Array.isArray(s.soldOut)) { soldOut = new Set(s.soldOut); renderProducts(); } } catch (e) {}
+  }
+  async function toggleSoldOut(id, btn) {
+    const p = MM.PRODUCTS.find((x) => x.id === id);
+    const next = !soldOut.has(id);
+    btn.disabled = true;
+    try {
+      const r = await MM.call('adminSetSoldOut', { password: pw, id, soldOut: next });
+      soldOut = new Set(r.soldOut || []);
+      renderProducts();
+      toast(`${p.name} ${p.weight} → ${next ? '품절 처리했어요' : '다시 판매해요'}`);
+    } catch (err) {
+      btn.disabled = false;
+      toast(/admin_set_sold_out|function|schema cache/i.test(err.message) ? 'Supabase에서 update-2-soldout.sql 을 먼저 실행해주세요' : err.message);
+    }
   }
 
   function renderStatus() {

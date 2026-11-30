@@ -194,6 +194,15 @@ begin
   return jsonb_build_object('ok', true, 'updated', n, 'missing', missing);
 end $$;
 
+create or replace function public.admin_set_sold_out(p_password text, p_id text, p_sold_out boolean) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+  perform mm_check_admin(p_password);
+  update products set sold_out = coalesce(p_sold_out, false) where id = p_id;
+  if not found then raise exception '상품을 찾지 못했어요: %', p_id; end if;
+  return jsonb_build_object('ok', true, 'soldOut', coalesce((select jsonb_agg(id) from products where sold_out), '[]'::jsonb));
+end $$;
+
 -- 공개 함수만 손님/관리자 페이지에서 부를 수 있게
 revoke all on function public.mm_check_admin(text) from public, anon, authenticated;
 grant execute on function public.public_stats()               to anon, authenticated;
@@ -201,6 +210,7 @@ grant execute on function public.create_order(jsonb)          to anon, authentic
 grant execute on function public.lookup_orders(text, text)    to anon, authenticated;
 grant execute on function public.admin_list(text)             to anon, authenticated;
 grant execute on function public.admin_update(text, jsonb)    to anon, authenticated;
+grant execute on function public.admin_set_sold_out(text, text, boolean) to anon, authenticated;
 
 -- =========================================================
 --  🔑 관리자 비밀번호 — 아래 '여기에-비밀번호' 를 바꾸고 실행하세요.

@@ -99,7 +99,7 @@
       <details><summary>주소 변경은요?</summary><p>주소 같은 내용 수정은 Supabase의 Table Editor에서 orders 표의 해당 칸을 직접 고치면 돼요.</p></details>
       <details><summary>송장 조회가 안 된다고 해요</summary><p>주문할 때 쓴 <b>주문자</b> 이름과 번호를 그대로 넣어야 해요. 선물로 보낸 경우에도 받는 분이 아니라 주문한 사람 기준이에요. 송장번호가 아직 등록되지 않았으면 ‘발송 준비 중’으로 보여요.</p></details>
       <details><summary>박스가 여러 개면 송장도 여러 개예요?</summary><p>네. 송장용 엑셀이 박스마다 한 줄씩 나오고, 업로드하면 한 주문에 송장번호가 여러 개 저장돼요. 손님 화면에도 모두 보여요.</p></details>
-      <details><summary>품절되면 어떻게 해요?</summary><p>Supabase Table Editor의 products 표에서 그 상품의 <code>sold_out</code>을 체크하면 손님 화면에 ‘품절’로 표시되고 담을 수 없어요. (<code>config.js</code>에 <code>soldOut: true</code>를 넣어도 돼요.)</p></details>
+      <details><summary>품절되면 어떻게 해요?</summary><p>관리자 페이지 <b>상품별 주문</b>에서 상품 옆 <b>[판매중]</b> 버튼을 누르면 <b>[품절]</b>로 바뀌어요. 손님 화면에 ‘품절’로 표시되고 담을 수 없어요. 다시 누르면 판매를 재개해요.</p></details>
       <details><summary>배송 중 깨지면요?</summary><p>손님 안내 문구에 “파손이 심하면 사진과 함께 문자 주세요”가 들어 있어요. 문의 번호는 주문 페이지 맨 아래에도 있어요.</p></details>
     </div>
 
@@ -124,7 +124,7 @@
       Pixel.mascot(document.getElementById('logo'));
       Pixel.farm(document.getElementById('farm'));
       const url = C.SITE_URL || location.href.replace(/guide\.html.*$/, '').replace(/[#?].*$/, '');
-      const lines = C.PRODUCTS.map((p) => `· ${p.name} ${p.weight} ${MM.won(p.price)}${p.desc && p.icon === 'small' ? ` (${p.desc.replace(/^.*· /, '')})` : ''}`).join('\n');
+      const lines = C.PRODUCTS.filter((p) => !p.soldOut).map((p) => `· ${p.name} ${p.weight} ${MM.won(p.price)}${p.desc && p.icon === 'small' ? ` (${p.desc.replace(/^.*· /, '')})` : ''}`).join('\n');
       const text = `🍊 ${C.TITLE} 🍊\n\n${lines}\n\n✔️ 택배비 무료\n✔️ 강제 착색 · 코팅 · 왁스 없이 당일 수확해서 보내드려요\n\n주문하기 👉 ${url}\n주문 후 같은 링크의 ‘송장 조회’에서 이름 + 번호로 송장번호를 확인할 수 있어요.\n문의 ${C.CONTACT_PHONE}`;
       document.getElementById('share-text').textContent = text;
       const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); };
