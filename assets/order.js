@@ -49,7 +49,7 @@
   if (pre && pre in cart) cart[pre] = 1;
 
   function renderProducts() {
-    $('#products').innerHTML = MM.PRODUCTS.map((p) => `
+    $('#products').innerHTML = MM.PRODUCTS.filter((p) => !p.hidden).map((p) => `
       <div class="pitem ${soldOut.has(p.id) ? 'soldout' : ''}" data-id="${p.id}">
         <div class="p-img"><canvas class="pixel"></canvas></div>
         <div class="p-info">
