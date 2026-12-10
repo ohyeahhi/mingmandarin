@@ -14,6 +14,7 @@ var ADMIN_PASSWORD = 'change-me-please'; // ← 꼭 바꾸세요!
 // config.js 의 PRODUCTS 와 id / 이름 / 가격을 똑같이 맞춰주세요. (금액은 여기 가격으로 계산돼요)
 var PRODUCTS = [
   { id: 'noji10', name: '노지감귤 10kg',      price: 35000 },
+  { id: 'noji5',  name: '노지감귤 5kg',       price: 20000 },
   { id: 'small5', name: '꼬마 황금향 5kg',    price: 25000 },
   { id: 'home5',  name: '가정용 황금향 5kg',  price: 35000 },
   { id: 'gift5',  name: '선물용 황금향 5kg',  price: 40000 }

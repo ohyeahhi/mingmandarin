@@ -18,9 +18,10 @@ create table if not exists public.products (
 
 insert into public.products (id, name, price, sort) values
   ('noji10', '노지감귤 10kg',     35000, 1),
-  ('small5', '꼬마 황금향 5kg',   25000, 2),
-  ('home5',  '가정용 황금향 5kg', 35000, 3),
-  ('gift5',  '선물용 황금향 5kg', 40000, 4)
+  ('noji5',  '노지감귤 5kg',      20000, 2),
+  ('small5', '꼬마 황금향 5kg',   25000, 3),
+  ('home5',  '가정용 황금향 5kg', 35000, 4),
+  ('gift5',  '선물용 황금향 5kg', 40000, 5)
 on conflict (id) do update set name = excluded.name, price = excluded.price, sort = excluded.sort;
 
 -- 주문

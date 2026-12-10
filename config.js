@@ -23,6 +23,7 @@ window.MM_CONFIG = {
   // 3) 상품 (icon: "gyul" 귤 / "small" 꼬마 / "home" 가정용 / "gift" 선물용)
   PRODUCTS: [
     { id: "noji10",   name: "노지감귤",     weight: "10kg", price: 35000, desc: "새콤달콤 제주 노지감귤",          icon: "gyul",  badge: "BEST" },
+    { id: "noji5",    name: "노지감귤",     weight: "5kg",  price: 20000, desc: "가볍게 맛보기 좋은 5kg",          icon: "gyul" },
     { id: "small5",   name: "꼬마 황금향",  weight: "5kg",  price: 25000, desc: "크기가 작은 사이즈 · 45과 내외",   icon: "small", soldOut: true },
     { id: "home5",    name: "가정용 황금향", weight: "5kg",  price: 35000, desc: "집에서 넉넉하게 즐기는 황금향",    icon: "home", soldOut: true },
     { id: "gift5",    name: "선물용 황금향", weight: "5kg",  price: 40000, desc: "고르고 고른 선물용 황금향",        icon: "gift",  badge: "선물", soldOut: true }
